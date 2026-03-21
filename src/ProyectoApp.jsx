@@ -6,6 +6,7 @@ import "./Styles/Section.css";
 import { SearchBar } from "./../src/Components/Landing/SearchBar";
 import { CategoryFilter } from "./Components/Landing/CategoryFilter";
 import { ProductList } from "./Components/Landing/ProductList";
+import { Loader } from "./Components/Landing/Loader";
 
 export default function ProyectoApp() {
   const [products, setProducts] = useState([]);
@@ -14,7 +15,10 @@ export default function ProyectoApp() {
   const [categories, setCategories] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  const[search, setSearch]= useState("");
+  const [search, setSearch] = useState("");
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -22,13 +26,14 @@ export default function ProyectoApp() {
       .then((data) => {
         setProducts(data.products);
         setFilteredProducts(data.products);
+        setLoading(false);
       })
       .catch(() => {
-        console.log("Error al cargar los productos");
+        setError("Error al cargar productos");
+        setLoading(false);
       });
   }, []);
 
-  // 🔹 Obtener categorías
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())
@@ -38,26 +43,23 @@ export default function ProyectoApp() {
       });
   }, []);
 
- 
-useEffect(() => {
-  let result = [...products];
+  useEffect(() => {
+    let result = [...products];
 
+    if (selectedCategories.length > 0) {
+      result = result.filter((product) =>
+        selectedCategories.includes(product.category),
+      );
+    }
 
-  if (selectedCategories.length > 0) {
-    result = result.filter((product) =>
-      selectedCategories.includes(product.category)
-    );
-  }
+    if (search.trim() !== "") {
+      result = result.filter((product) =>
+        product.title.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
 
-  
-  if (search.trim() !== "") {
-    result = result.filter((product) =>
-      product.title.toLowerCase().includes(search.toLowerCase())
-    );
-  }
-
-  setFilteredProducts(result);
-}, [products, selectedCategories, search]);
+    setFilteredProducts(result);
+  }, [products, selectedCategories, search]);
 
   return (
     <>
@@ -81,7 +83,19 @@ useEffect(() => {
           setSelectedCategories={setSelectedCategories}
         />
 
-        <ProductList products={filteredProducts} />
+        {loading && <Loader />}
+        {error && <p className="error"> {error} </p>}
+        {!loading &&
+          (filteredProducts.length > 0 ? (
+            <ProductList products={filteredProducts} />
+          ) : (
+            <div className="no-results">
+              <p>
+                Lo sentimos, no encontramos productos que coincidan con "
+                {search}"
+              </p>
+            </div>
+          ))}
       </section>
     </>
   );

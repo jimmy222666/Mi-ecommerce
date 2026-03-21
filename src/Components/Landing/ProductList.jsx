@@ -1,5 +1,5 @@
 import React from "react";
-import './../../Styles/ProductCard.css'
+import "./../../Styles/ProductCard.css";
 import { ProductCard } from "./ProductCard";
 
 export const ProductList = ({ products }) => {
