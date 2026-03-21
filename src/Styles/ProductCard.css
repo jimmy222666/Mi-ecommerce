@@ -1,0 +1,77 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.cards {
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+}
+.background {
+  width: 100%;
+  height: 65%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f1f1fa;
+  border-radius: 15px;
+}
+.cards img {
+  width: 90%;
+  height: 100%;
+  object-fit: contain;
+  background-color: transparent;
+}
+.cards h3 {
+  font-size: 1.2rem;
+  text-align: left;
+  background-color: transparent;
+  color: #46494C;
+}
+.price {
+  background-color: transparent;
+  display: flex;
+  justify-content: flex-start;  
+  gap: 2rem;
+  position: relative;
+}
+
+.original {
+  background-color: #dc143c;
+  width: auto;
+  height: auto;
+  color: #f1f1fa;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  text-decoration: line-through;
+}
+.discount {
+  background-color: transparent;
+  color: #f1f1fa;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+.percent{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color:#3b82f6 ;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    color: #f1f1fa;
+    font-weight: bold;
+}
