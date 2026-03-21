@@ -39,7 +39,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: white;
+  color: #46494C;
 }
 
 .search-input::placeholder {

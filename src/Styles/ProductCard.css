@@ -5,6 +5,8 @@
 }
 
 .cards {
+
+ height: 400px;
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
