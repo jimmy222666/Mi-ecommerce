@@ -4,76 +4,96 @@
   gap: 1rem;
 }
 
-.cards {
-
- height: 400px;
-  background-color: #FFFFFF;
+.card-container {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  align-items: left;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  border-radius: 15px;
+  gap: 12px;
+  transition: transform 0.3s ease;
+  border: 1px solid #f0f0f0;
 }
-.background {
-  width: 100%;
-  height: 65%;
+
+.card-container:hover {
+  transform: translateY(-5px);
+}
+
+.product-image-wrapper {
+  position: relative;
+  background-color: #f9f9fb;
+  border-radius: 15px;
+  height: 200px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f1f1fa;
-  border-radius: 15px;
-}
-.cards img {
-  width: 90%;
-  height: 100%;
-  object-fit: contain;
-  background-color: transparent;
-}
-.cards h3 {
-  font-size: 1.2rem;
-  text-align: left;
-  background-color: transparent;
-  color: #46494C;
-}
-.price {
-  background-color: transparent;
-  display: flex;
-  justify-content: flex-start;  
-  gap: 2rem;
-  position: relative;
+  overflow: hidden;
 }
 
-.original {
-  background-color: #dc143c;
-  width: auto;
-  height: auto;
-  color: #f1f1fa;
+.product-image-wrapper img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+.badge-discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #e61e43;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px 2px 8px 2px;
   font-weight: bold;
-  font-size: 0.9rem;
-  padding: 0.5rem;
-  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin: 0;
+  min-height: 45px;
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price-original {
+  color: #999;
   text-decoration: line-through;
+  font-size: 0.9rem;
 }
-.discount {
-  background-color: transparent;
-  color: #f1f1fa;
-  font-weight: bold;
-  font-size: 1.4rem;
+
+.price-current {
+  color: #1a1a1a;
+  font-weight: 800;
+  font-size: 1.3rem;
 }
-.percent{
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color:#3b82f6 ;
-    border-radius: 50%;
-    font-size: 0.9rem;
-    color: #f1f1fa;
-    font-weight: bold;
+
+.add-to-cart-btn {
+  background: linear-gradient(135deg, #4b1a2e 0%, #e61e43 100%);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.add-to-cart-btn:hover {
+  opacity: 0.9;
+}
+
+.cart-icon {
+ background-color: transparent;
 }
