@@ -8,6 +8,8 @@ import { CategoryFilter } from "./Components/Landing/CategoryFilter";
 import { ProductList } from "./Components/Landing/ProductList";
 import { Loader } from "./Components/Landing/Loader";
 
+const ITEMS_PAGE = 9;
+
 export default function ProyectoApp() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
@@ -19,6 +21,8 @@ export default function ProyectoApp() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -61,6 +65,12 @@ export default function ProyectoApp() {
     setFilteredProducts(result);
   }, [products, selectedCategories, search]);
 
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PAGE);
+  const paginatedProducts = filteredProducts.slice(
+    (currentPage - 1) * ITEMS_PAGE,
+    currentPage * ITEMS_PAGE,
+  );
+
   return (
     <>
       <header className="header">
@@ -86,8 +96,48 @@ export default function ProyectoApp() {
         {loading && <Loader />}
         {error && <p className="error"> {error} </p>}
         {!loading &&
-          (filteredProducts.length > 0 ? (
-            <ProductList products={filteredProducts} />
+          (paginatedProducts.length > 0 ? (
+            <>
+              <ProductList products={paginatedProducts} />
+
+              {totalPages > 1 && (
+                <div className="pagination">
+                  <button
+                    onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                    disabled={currentPage === 1}
+                  >
+                    ← Anterior
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (page) => (
+                      <button
+                        key={page}
+                        onClick={() => setCurrentPage(page)}
+                        className={currentPage === page ? "page-active" : ""}
+                      >
+                        {page}
+                      </button>
+                    ),
+                  )}
+
+                  <button
+                    onClick={() =>
+                      setCurrentPage((p) => Math.min(p + 1, totalPages))
+                    }
+                    disabled={currentPage === totalPages}
+                  >
+                    Siguiente →
+                  </button>
+                </div>
+              )}
+
+              <p className="pagination-info">
+                Mostrando {paginatedProducts.length} de{" "}
+                {filteredProducts.length} productos - Pagina {currentPage} de{" "}
+                {totalPages || 1}
+              </p>
+            </>
           ) : (
             <div className="no-results">
               <p>
