@@ -8,7 +8,7 @@ import { CategoryFilter } from "./Components/Landing/CategoryFilter";
 import { ProductList } from "./Components/Landing/ProductList";
 import { Loader } from "./Components/Landing/Loader";
 import { DiscountFilter } from "./Components/Landing/DiscountFilter";
-
+import "./Styles/Pages.css"
 const ITEMS_PAGE = 9;
 
 export default function ProyectoApp() {
