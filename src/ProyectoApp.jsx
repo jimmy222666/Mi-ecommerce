@@ -8,7 +8,8 @@ import { CategoryFilter } from "./Components/Landing/CategoryFilter";
 import { ProductList } from "./Components/Landing/ProductList";
 import { Loader } from "./Components/Landing/Loader";
 import { DiscountFilter } from "./Components/Landing/DiscountFilter";
-import "./Styles/Pages.css"
+import "./Styles/Pages.css";
+import { Order } from "./Components/Landing/Order";
 const ITEMS_PAGE = 9;
 
 export default function ProyectoApp() {
@@ -26,6 +27,8 @@ export default function ProyectoApp() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [onlyDiscount, setOnlyDiscount] = useState(false);
+
+  const [sortOrder, setSortOrder] = useState("none");
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -69,9 +72,15 @@ export default function ProyectoApp() {
       result = result.filter((p) => p.discountPercentage >= 5);
     }
 
+    if (sortOrder === "asc") {
+      result.sort((a, b) => a.price - b.price);
+    } else if (sortOrder === "desc") {
+      result.sort((a, b) => b.price - a.price);
+    }
+
     setFilteredProducts(result);
     setCurrentPage(1);
-  }, [products, selectedCategories, search, onlyDiscount]);
+  }, [products, selectedCategories, search, onlyDiscount, sortOrder]);
 
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PAGE);
   const paginatedProducts = filteredProducts.slice(
@@ -105,6 +114,7 @@ export default function ProyectoApp() {
             onlyDiscount={onlyDiscount}
             setOnlyDiscount={setOnlyDiscount}
           />
+          <Order sortOrder={sortOrder} setSorOrder={setSortOrder} />
         </div>
 
         {loading && <Loader />}

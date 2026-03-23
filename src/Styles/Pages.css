@@ -23,12 +23,6 @@
   font-weight: bold;
 }
 
-.pagination button:disabled {
-  color: #ccc;
-  cursor: not-allowed;
-  border-color: #eee;
-}
-
 .pagination-info {
   text-align: center;
   font-size: 0.85rem;
