@@ -1,4 +1,4 @@
-import "./../../Styles/FilterCategory.css"
+import "./../../Styles/FilterCategory.css";
 import React from "react";
 
 export const CategoryFilter = ({
@@ -6,28 +6,26 @@ export const CategoryFilter = ({
   selectedCategories,
   setSelectedCategories,
 }) => {
-  const handleCheckboxChange = (category) => {
-    if (selectedCategories.includes(category)) {
-      setSelectedCategories(selectedCategories.filter((c) => c !== category));
-    } else {
-      setSelectedCategories([...selectedCategories, category]);
-    }
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setSelectedCategories(value === "all" ? [] : [value]);
   };
 
   return (
     <div className="category-filter">
       <h3>Categorías</h3>
-
-      {categories.map((category) => (
-        <label key={category.slug}>
-          <input
-            type="checkbox"
-            checked={selectedCategories.includes(category.slug)}
-            onChange={() => handleCheckboxChange(category.slug)}
-          />
-          {category.name}
-        </label>
-      ))}
+      <select
+        value={selectedCategories[0] || "all"}
+        onChange={handleChange}
+        className="category-select"
+      >
+        <option value="all">Todas las categorias</option>
+        {categories.map((category) => (
+          <option key={category.slug} value={category.slug}>
+            {category.name}
+          </option>
+        ))}
+      </select>
     </div>
   );
 };
