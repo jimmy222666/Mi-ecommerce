@@ -12,7 +12,7 @@ export const CategoryFilter = ({
   };
 
   return (
-    <div className="category-filter">
+    <>
       <h3>Categorías</h3>
       <select
         value={selectedCategories[0] || "all"}
@@ -26,6 +26,6 @@ export const CategoryFilter = ({
           </option>
         ))}
       </select>
-    </div>
+    </>
   );
 };

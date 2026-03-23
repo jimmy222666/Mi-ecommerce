@@ -7,6 +7,7 @@ import { SearchBar } from "./../src/Components/Landing/SearchBar";
 import { CategoryFilter } from "./Components/Landing/CategoryFilter";
 import { ProductList } from "./Components/Landing/ProductList";
 import { Loader } from "./Components/Landing/Loader";
+import { DiscountFilter } from "./Components/Landing/DiscountFilter";
 
 const ITEMS_PAGE = 9;
 
@@ -23,6 +24,8 @@ export default function ProyectoApp() {
   const [error, setError] = useState(null);
 
   const [currentPage, setCurrentPage] = useState(1);
+
+  const [onlyDiscount, setOnlyDiscount] = useState(false);
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -62,8 +65,13 @@ export default function ProyectoApp() {
       );
     }
 
+    if (onlyDiscount) {
+      result = result.filter((p) => p.discountPercentage >= 5);
+    }
+
     setFilteredProducts(result);
-  }, [products, selectedCategories, search]);
+    setCurrentPage(1);
+  }, [products, selectedCategories, search, onlyDiscount]);
 
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PAGE);
   const paginatedProducts = filteredProducts.slice(
@@ -87,11 +95,17 @@ export default function ProyectoApp() {
       </header>
 
       <section className="landing">
-        <CategoryFilter
-          categories={categories}
-          selectedCategories={selectedCategories}
-          setSelectedCategories={setSelectedCategories}
-        />
+        <div className="category-filter">
+          <CategoryFilter
+            categories={categories}
+            selectedCategories={selectedCategories}
+            setSelectedCategories={setSelectedCategories}
+          />
+          <DiscountFilter
+            onlyDiscount={onlyDiscount}
+            setOnlyDiscount={setOnlyDiscount}
+          />
+        </div>
 
         {loading && <Loader />}
         {error && <p className="error"> {error} </p>}
