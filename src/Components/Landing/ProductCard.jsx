@@ -1,5 +1,6 @@
 import React from "react";
 import cart from "./../../assets/Icons/cart.svg";
+import star from "./../../assets/Icons/estrella.png";
 
 export const ProductCard = ({ product }) => {
   const ValidDiscount = product.discountPercentage >= 5;
@@ -28,6 +29,11 @@ export const ProductCard = ({ product }) => {
             <span className="price-original">${product.price}</span>
           )}
           <span className="price-current">${discountedPrice}</span>
+
+          <div className="rating">
+            <img src={star} alt="" />
+            <p> {product.rating} </p>
+          </div>
         </div>
       </div>
 

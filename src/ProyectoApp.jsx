@@ -76,6 +76,10 @@ export default function ProyectoApp() {
       result.sort((a, b) => a.price - b.price);
     } else if (sortOrder === "desc") {
       result.sort((a, b) => b.price - a.price);
+    } else if (sortOrder === "rating-asc") {
+      result.sort((a, b) => a.rating - b.rating);
+    } else if (sortOrder === "rating-desc") {
+      result.sort((a, b) => b.rating - a.rating);
     }
 
     setFilteredProducts(result);
@@ -110,11 +114,11 @@ export default function ProyectoApp() {
             selectedCategories={selectedCategories}
             setSelectedCategories={setSelectedCategories}
           />
+          <Order sortOrder={sortOrder} setSorOrder={setSortOrder} />
           <DiscountFilter
             onlyDiscount={onlyDiscount}
             setOnlyDiscount={setOnlyDiscount}
           />
-          <Order sortOrder={sortOrder} setSorOrder={setSortOrder} />
         </div>
 
         {loading && <Loader />}
